@@ -1,0 +1,8 @@
+body { margin: 0; font-family: system-ui, sans-serif; background: #f6f5f2; color: #1c1b19; }
+header, section { max-width: 1100px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 22px; margin: 8px 0; }
+h2 { font-size: 17px; margin: 0 0 6px; }
+p { margin: 4px 0 10px; color: #55524d; }
+a { color: #1d4ed8; }
+.lienzo { overflow: auto; background: #fff; border: 1px solid #ddd8d0; border-radius: 10px; padding: 8px; }
+.lienzo img { display: block; width: 100%; height: auto; }

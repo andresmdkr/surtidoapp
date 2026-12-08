@@ -1,0 +1,278 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/source-serif-4';
+
+/*
+ * Sistema de diseño de SurtidoAPP.
+ * Los valores salen del mockup de referencia (docs/diseno-referencia/Surtido.dc.html).
+ */
+@theme {
+  /* Tipografía: Geist para todo; Source Serif 4 solo para títulos grandes. */
+  --font-sans: 'Geist Variable', system-ui, sans-serif;
+  --font-serif: 'Source Serif 4 Variable', Georgia, serif;
+
+  /* Fondos y superficies */
+  --color-fondo: #eeece8;
+  --color-superficie: #ffffff;
+  --color-suave: #f4f2ef;
+  --color-suave-2: #f7f6f3;
+
+  /* Texto */
+  --color-tinta: #111318;
+  --color-tinta-2: #3a3f47;
+  --color-tinta-3: #5b616b;
+  --color-apagado: #6b7079;
+
+  /* Bordes y divisores */
+  --color-borde: #e6e3de;
+  --color-borde-2: #e2dfd9;
+  --color-linea: #f0eeea;
+  --color-linea-2: #f4f2ef;
+
+  /* Acento azul y botón principal oscuro */
+  --color-acento: #1f5bea;
+  --color-acento-hover: #1440b8;
+  --color-acento-fondo: #e8eeff;
+  --color-acento-tinta: #1f4fcc;
+  /* Enlaces de las fichas de datos (dirección, teléfono, email): un azul más calmo que el del acento */
+  --color-enlace: #3b63b8;
+  --color-enlace-hover: #1f4fcc;
+  --color-oscuro: #0e1a2b;
+  --color-oscuro-hover: #1b2d47;
+
+  /* Estados */
+  --color-error: #e5484d;
+  --color-error-fondo: #fdecec;
+  --color-aviso: #d98a1c;
+  --color-aviso-fondo: #fdf3e1;
+  --color-exito: #1a7f45;
+  --color-exito-fondo: #e6f4ec;
+
+  /* Radios: 9 px en elementos chicos, 16–18 px en tarjetas grandes */
+  --radius-chico: 9px;
+  --radius-medio: 12px;
+  --radius-tarjeta: 16px;
+  --radius-grande: 18px;
+
+  /* Sombras muy suaves */
+  --shadow-suave: 0 1px 2px rgba(17, 19, 24, 0.06);
+  --shadow-principal: 0 1px 3px rgba(17, 19, 24, 0.06), 0 8px 24px rgba(17, 19, 24, 0.04);
+  --shadow-destacada: 0 8px 28px rgba(40, 64, 140, 0.14);
+  --shadow-modal: 0 24px 60px rgba(17, 19, 24, 0.28);
+}
+
+/* Degradé del bloque destacado */
+@utility bloque-destacado {
+  background: linear-gradient(115deg, #e4defb 0%, #d3e2fc 42%, #a9c8fa 78%, #8db6f7 100%);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--color-fondo);
+    color: var(--color-tinta);
+    font-family: var(--font-sans);
+    /* Los números alinean sus dígitos (importes en columnas). */
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  a {
+    color: var(--color-acento);
+  }
+  a:hover {
+    color: var(--color-acento-hover);
+  }
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-acento);
+    outline-offset: 2px;
+  }
+}
+
+/*
+ * Pantallas táctiles: el texto NO se selecciona al tocarlo o mantenerlo apretado (molesta al deslizar y al tocar sin querer).
+ * Siguen seleccionables los campos de escritura, los avisos de error y los datos que se copian o se leen a otro (teléfono, CUIT,
+ * contraseña temporal, números de comprobante…), que llevan la clase «seleccionable».
+ */
+@media (pointer: coarse) {
+  body {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  input, textarea, select, [contenteditable='true'], [role='alert'], .seleccionable, .seleccionable * {
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+  }
+}
+
+/*
+ * Celular: las pestañas (segmentos) son una sola fila que se desliza con el dedo, sin barra visible,
+ * con botones de buen tamaño para tocar. En computadora no se tocan.
+ */
+@media (max-width: 1023px) {
+  [role='tablist'] {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+  }
+  [role='tablist']::-webkit-scrollbar {
+    display: none;
+  }
+  [role='tablist'] > button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+/* Escribiendo en el asistente (celular): la barra de abajo se esconde para dejar el cuadro de escritura justo arriba del teclado. */
+@media (max-width: 1023px) {
+  body:has(#pregunta-asistente:focus) nav[aria-label='Navegación principal'] {
+    display: none;
+  }
+}
+
+/* Celular: las solapas se desvanecen a la derecha solo mientras queda algo por ver (lo marca el componente Pestanas con data-mas). */
+@media (max-width: 1023px) {
+  [role='tablist'][data-mas] {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  }
+}
+
+/* Ventanas: la hoja sube desde abajo en celular, el fondo se oscurece suavemente y se puede arrastrar para cerrar. */
+@keyframes fondo-entra {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fondo-sale {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes hoja-sube {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes hoja-baja {
+  from { transform: translateY(var(--arrastre, 0px)); }
+  to { transform: translateY(100%); }
+}
+@keyframes ventana-entra {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ventana-sale {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(10px) scale(0.98); }
+}
+.modal-fondo { animation: fondo-entra 0.2s ease-out both; }
+.modal-fondo[data-saliendo] { animation: fondo-sale 0.2s ease-in both; }
+.modal-hoja { animation: hoja-sube 0.3s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.modal-hoja[data-saliendo] { animation: hoja-baja 0.22s ease-in both; }
+@media (min-width: 640px) {
+  .modal-hoja { animation: ventana-entra 0.18s ease-out backwards; }
+  .modal-hoja[data-saliendo] { animation: ventana-sale 0.15s ease-in both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .modal-fondo, .modal-hoja { animation: none !important; }
+}
+
+/* Al sacar un producto del pedido, su fila se desliza hacia la derecha mientras se desvanece y se achica hasta desaparecer. */
+@keyframes fila-sale {
+  from { max-height: 240px; opacity: 1; transform: none; }
+  60% { opacity: 0; transform: translateX(36px); }
+  to { max-height: 0; opacity: 0; transform: translateX(36px); padding-top: 0; padding-bottom: 0; }
+}
+.fila-sale { overflow: hidden; pointer-events: none; animation: fila-sale 0.28s ease-in forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .fila-sale { animation: none; opacity: 0; }
+}
+
+/* Contador de cantidad: el bloque aparece con un pequeño rebote y el número «salta» cada vez que cambia. */
+@keyframes contador-entra {
+  from { opacity: 0; transform: scale(0.7); }
+  60% { transform: scale(1.06); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes numero-salta {
+  0% { transform: translateY(5px) scale(0.8); opacity: 0.4; }
+  60% { transform: translateY(-2px) scale(1.18); opacity: 1; }
+  100% { transform: none; }
+}
+.contador-cantidad { animation: contador-entra 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards; transform-origin: right center; }
+.cantidad-numero { animation: numero-salta 0.26s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .contador-cantidad, .cantidad-numero { animation: none; }
+}
+
+/* Botones del recorrido: el principal «late» despacio para invitar a tocarlo, y el punto de «en camino» emite ondas. */
+@keyframes latido {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+@keyframes onda {
+  0% { transform: scale(1); opacity: 0.6; }
+  80%, 100% { transform: scale(2.6); opacity: 0; }
+}
+@keyframes check-pop {
+  0% { transform: scale(0.4); opacity: 0; }
+  60% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.anim-check { animation: check-pop 0.4s ease-out backwards; }
+.anim-latido { animation: latido 1.6s ease-in-out infinite; }
+.anim-onda { animation: onda 1.6s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .anim-latido, .anim-onda, .anim-check { animation: none !important; }
+}
+
+
+/* Entradas suaves: cada pantalla, los paneles flotantes, el resumen de un mes y el contenido al cambiar de solapa. */
+@keyframes entra {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes popover {
+  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+#contenido > * { animation: entra 0.24s ease-out backwards; }
+.anim-entra { animation: entra 0.22s ease-out backwards; }
+.anim-popover { animation: popover 0.16s ease-out backwards; transform-origin: top right; }
+/* El componente Pestanas marca data-cambio unos instantes al tocar una solapa: lo que se muestra ahí aparece con entrada suave. */
+#contenido[data-cambio] :is(ul[aria-label], [role='table'], [role='tabpanel'], table) { animation: entra 0.22s ease-out backwards; }
+@media (prefers-reduced-motion: reduce) {
+  #contenido > *, .anim-entra, .anim-popover, #contenido[data-cambio] *, #contenido ul[aria-label] > li { animation: none !important; }
+}
+/* Escalonado suave: las tarjetas de una pantalla y las filas de una lista aparecen una detrás de otra, sin demorar nada. */
+@keyframes fila-entra {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+#contenido > :nth-child(2) { animation-delay: 0.03s; }
+#contenido > :nth-child(3) { animation-delay: 0.06s; }
+#contenido > :nth-child(4) { animation-delay: 0.09s; }
+#contenido > :nth-child(5) { animation-delay: 0.12s; }
+#contenido > :nth-child(n+6) { animation-delay: 0.15s; }
+#contenido ul[aria-label] > li { animation: fila-entra 0.26s ease-out backwards; }
+#contenido ul[aria-label] > li:nth-child(2) { animation-delay: 0.03s; }
+#contenido ul[aria-label] > li:nth-child(3) { animation-delay: 0.06s; }
+#contenido ul[aria-label] > li:nth-child(4) { animation-delay: 0.09s; }
+#contenido ul[aria-label] > li:nth-child(5) { animation-delay: 0.12s; }
+#contenido ul[aria-label] > li:nth-child(6) { animation-delay: 0.15s; }
+#contenido ul[aria-label] > li:nth-child(n+7) { animation-delay: 0.18s; }
+/* Las tarjetas responden al toque. */
+#contenido a[class*='active:bg'], #contenido li > a { transition: background-color 0.15s ease; }
+

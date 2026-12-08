@@ -1,0 +1,50 @@
+# Publicación en Render (https://render.com): un solo servicio web que sirve la API y la aplicación (PWA).
+# La base de datos PostgreSQL va aparte (por ejemplo, Neon: plan gratuito sin vencimiento).
+# Paso a paso en el README.
+services:
+  - type: web
+    name: distribuidora-marquez
+    runtime: node
+    plan: free
+    region: ohio
+    # Con NODE_ENV=production npm omite las dependencias de desarrollo, y construir las necesita (TypeScript, Vite).
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start
+    healthCheckPath: /salud
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      # Cadena de conexión de la base (Neon la entrega con ?sslmode=require).
+      - key: DATABASE_URL
+        sync: false
+      # Firma de las sesiones: Render genera un valor aleatorio y lo conserva.
+      - key: JWT_SECRET
+        generateValue: true
+      # Dirección pública del servicio (https://<nombre>.onrender.com). Se completa tras el primer despliegue.
+      - key: CORS_ORIGIN
+        sync: false
+      - key: URL_FRONTEND
+        sync: false
+      # Detrás del proxy de Render: necesario para ver la IP real (límites de intentos) y la cookie segura.
+      - key: TRUST_PROXY
+        value: "true"
+      - key: MIGRAR_AL_ARRANCAR
+        value: "true"
+      # Demostración: si la base está vacía, se carga la distribuidora de ejemplo con esta contraseña.
+      - key: DATOS_DE_EJEMPLO
+        value: "true"
+      - key: PASSWORD_DE_EJEMPLO
+        sync: false
+      # Facturación simulada (sin certificado en la nube). Ver el README para homologación real.
+      - key: ARCA_MODO
+        value: simulado
+      # Notificaciones push (opcional): generarlas con `npm run vapid` y pegarlas acá.
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: VAPID_SUBJECT
+        value: mailto:admin@distribuidora-marquez.example

@@ -1,0 +1,42 @@
+{
+  "name": "distribuidora-marquez",
+  "private": true,
+  "version": "0.1.0",
+  "description": "SurtidoAPP · sistema de pedidos entre distribuidoras y kioscos",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:backend": "npm run dev -w backend",
+    "dev:frontend": "npm run dev -w frontend",
+    "db:migrate": "npm run db:migrate -w backend",
+    "db:seed": "npm run db:seed -w backend",
+    "db:reset": "npm run db:reset -w backend",
+    "docs:er": "npm run docs:er -w backend",
+    "e2e": "npm test --prefix e2e",
+    "e2e:instalar": "npm install --prefix e2e",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "format": "prettier --write \"**/*.{ts,tsx,json,md}\" --ignore-path .gitignore",
+    "build": "npm run build --workspaces --if-present",
+    "vapid": "npm run vapid -w backend",
+    "start": "npm run start -w backend",
+    "db:respaldo": "node scripts/respaldo.mjs",
+    "db:restaurar": "node scripts/respaldo.mjs --restaurar",
+    "docs:api": "npm run docs:api -w backend",
+    "distribuidora:nueva": "npm run distribuidora:nueva -w backend --",
+    "plataforma:iniciar": "npm run plataforma:iniciar -w backend --",
+    "db:demo-minima": "npm run db:demo-minima -w backend --",
+    "db:demo-definitiva": "npm run db:demo-definitiva -w backend --",
+    "correo:probar": "npm run correo:probar -w backend --",
+    "db:ejemplos-reparto": "npm run db:ejemplos-reparto -w backend --"
+  },
+  "devDependencies": {
+    "prettier": "^3.3.0"
+  }
+}
